@@ -1,0 +1,15 @@
+void moveZeroes(int* nums, int numsSize) {
+    int* rst = (int*)malloc(sizeof(int) * numsSize);
+    int idx = 0;
+    for(int i=0; i<numsSize; i++){
+        if(nums[i]!=0){
+            rst[idx++] = nums[i];
+        }
+    }
+    for(int i=idx; i<numsSize; i++){
+        rst[i] = 0;
+    }
+    for(int i=0; i<numsSize; i++){
+        nums[i] = rst[i];
+    }
+}
