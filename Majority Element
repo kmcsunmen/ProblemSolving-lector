@@ -1,0 +1,25 @@
+int cmp(const void* a, const void* b){
+    int x = *(int*)a;
+    int y = *(int*)b;
+    return x-y;
+}
+
+int majorityElement(int* nums, int numsSize) {
+    qsort(nums, numsSize, sizeof(int), cmp);
+
+    int cnt = 1, the_num = nums[0];
+    for(int i=1; i<numsSize; i++){
+        if(nums[i] == the_num){
+            cnt++;
+        }
+        else{
+            if(cnt > numsSize/2) return the_num;
+            else{
+                cnt = 1;
+                the_num = nums[i];
+            }
+        }
+    }
+
+    return the_num;
+}
